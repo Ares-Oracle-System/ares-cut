@@ -4,10 +4,6 @@
 
 **Give your agent a shot list. Let Python render the video.** Ares Cut is a local video editor for product reels, short-form montages and dialogue cleanup. Use a reference video as a timing template, make several cuts from one brief, and verify the resulting MP4 before delivery.
 
-![Six rendered frames from One Arc, an optional Python and OpenCL showcase](docs/arc.jpg)
-
-*One Arc* · [Explore the 24-second showcase](examples/arc/README.md). This custom example generates its own scenes with OpenCL. The standard editor below runs without the GPU demo.
-
 | What you get | How it works |
 |---|---|
 | **Zero model calls to render** | Python controls the timeline, compositing and export. FFmpeg handles media decoding and encoding. Re-render offline with no model tokens or subscription. |
@@ -28,8 +24,6 @@ python -m arescut demo -o out/demo
 
 Open **`out/demo/edit.mp4`**. The demo creates four synthetic clips, matching mattes, a reusable brief and a verified six-shot edit. Expect a silent 9.4-second video at 360 × 640, 30 fps. No media download is needed. If NumPy and Pillow are already installed, you can run from source without the install step. Always pick a fresh output directory.
 
-![The ORBIT product demo shows the cover, detail, three-way split and outline freeze](docs/orbit.jpg)
-
 ## Pick a workflow
 
 | Task | Command or guide |
@@ -42,8 +36,6 @@ Open **`out/demo/edit.mp4`**. The demo creates four synthetic clips, matching ma
 **Your own clips.** Place a `brief.json` beside a video with the content `{"clips":["product.mp4"],"template":"paper","title":"FORM"}`. Run `python -m arescut render brief.json -o out/product`. Core montages crop to 9:16 and **mute source audio**. Use a separate voice track or the dialogue command above.
 
 ## Cut to a reference video
-
-![Frames from the original CutFX poster montage](docs/showcase.jpg)
 
 Put an authorized reference and replacement clips in `local/`. This example uses a video and a still image. Ares Cut reads them locally.
 
