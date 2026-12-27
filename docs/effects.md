@@ -2,8 +2,6 @@
 
 [English](#quick-start) · [中文](#中文用法) · [Agent](agent.md) · [Ares Cut](../README.md)
 
-![Six frames from the ten-second poster edit](showcase.jpg)
-
 ## Quick start
 
 Use the [same Python and FFmpeg environment](editing.md#setup) as Ares Cut. All commands run from the source tree. Try this fully local ten-second example. The script creates original artwork and an editable timeline. Choose a fresh folder each time.
