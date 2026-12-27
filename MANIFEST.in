@@ -1,0 +1,9 @@
+include README.md README.zh-CN.md LICENSE THIRD_PARTY.md
+include docs/*.md docs/orbit.jpg docs/showcase.jpg
+include examples/brief.json examples/decision.json examples/cutfx/demo.py
+include skills/arescut/SKILL.md skills/arescut/agents/openai.yaml
+include tools/measure.py tools/jianying_handoff.py
+include tests/test_*.py
+include CONTRIBUTING.md SECURITY.md CHANGELOG.md
+include docs/arc.jpg
+include examples/arc/*.py examples/arc/*.cl examples/arc/README.md
