@@ -1,0 +1,7 @@
+{
+  "shots": [
+    {"clips":[0], "frames":42, "look":"cover", "curve":"rush"},
+    {"clips":[2,0,1], "frames":48, "look":"triptych", "transition":"blades"},
+    {"clips":[3], "frames":60, "look":"outro", "curve":"brake", "transition":"iris"}
+  ]
+}

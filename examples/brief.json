@@ -1,0 +1,16 @@
+{
+  "template": "pulse",
+  "title": "FOCUS",
+  "tag": "STUDIO 01",
+  "clips": [
+    { "file": "media/wide.mp4" },
+    { "file": "media/macro.mp4", "label": "DETAIL" },
+    { "file": "media/action.mp4", "label": "MOVE", "focus": [0.4, 0.5, 0.6, 0.5] },
+    { "file": "media/finale.mp4" }
+  ],
+  "cut_at": [1.8, 3.0, 4.0, 5.8, 7.2, 9.4],
+  "captions": [
+    { "start": 0.18, "end": 1.7, "text": "看见细节" }
+  ],
+  "needs": ["timed_cuts", "subtitles"]
+}
