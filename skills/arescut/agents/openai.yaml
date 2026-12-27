@@ -1,0 +1,4 @@
+interface:
+  display_name: "AresCut"
+  short_description: "把本地产品素材批量剪成竖屏快剪或画册短片，导出字幕和剪点清单"
+  default_prompt: "用 $arescut 将指定的四段产品视频剪成动感版和画册版，先对比预览。"
