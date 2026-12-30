@@ -1,8 +1,10 @@
 # Local agent protocol / 本地 Agent 协议
 
-The user or a trusted local tool prepares a brief. The agent can select a new sequence by number. There is no API adapter, upload, model, token, server or automatic job. Commands run on demand. The client invoking them controls its own logging and network policy.
+The user or a trusted local tool prepares a brief. The agent can select a new sequence by number. This file-based workflow makes no model requests from Ares Cut. A separate [optional API command](api.md) can request a decision directly. There is no background job. Your agent controls its own logging and network policy.
 
 用户在本地准备素材和任务文件。Agent 只拿匿名摘要，用编号和时间决定剪法。仅将 **summary 成功输出**作为可选的模型上下文。不要转发命令行、错误日志、原始 brief、报告、文件列表、帧、媒体或字幕。外部客户端可能记录命令和工具结果，请在可信的本地执行环境运行。
+
+也可用[可选 API 命令](api.md#中文)直接请求分镜。以下文件方式仍然离线运行。文末的 61.2% 只比较两种输入内容，不含 API 提示和返回数据。
 
 ## Try it / 复跑
 
