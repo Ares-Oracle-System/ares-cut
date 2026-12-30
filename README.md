@@ -1,13 +1,13 @@
 # Ares Cut
 
-**[简体中文](README.zh-CN.md) · English**　|　[Quick start](#quick-start) · [Reference editing](#cut-to-a-reference-video) · [Agent skill](skills/arescut/SKILL.md) · [Examples](examples)
+**[简体中文](README.zh-CN.md) · English**　|　[Quick start](#quick-start) · [AI API](docs/api.md) · [Reference editing](#cut-to-a-reference-video) · [Agent skill](skills/arescut/SKILL.md) · [Examples](examples)
 
 **Give your agent a shot list. Let Python render the video.** Ares Cut is a local video editor for product reels, short-form montages and dialogue cleanup. Use a reference video as a timing template, make several cuts from one brief, and verify the resulting MP4 before delivery.
 
 | What you get | How it works |
 |---|---|
 | **Zero model calls to render** | Python controls the timeline, compositing and export. FFmpeg handles media decoding and encoding. Re-render offline with no model tokens or subscription. |
-| **Bring your own AI** | Any agent that can read and write JSON can propose a cut. Authentication stays with your chosen client. Ares Cut never needs your AI password, key or session. |
+| **Bring your own AI** | Use a JSON-capable agent with your own login, or [connect a Chat Completions API](docs/api.md) for one planning request. Keep the validated shot list and render it offline as often as you like. |
 | **Small agent inputs** | The four-clip demo takes **142 vs 366 BPE units** for its compact summary vs full plan, a **61.2% reduction** in that input. [Reproduce the measurement](docs/agent.md). |
 | **Reusable edits** | Estimate the pacing of an authorized MP4 or carry over exact frame boundaries from a prior report. Replace the footage and render again. |
 
@@ -23,6 +23,23 @@ python -m arescut demo -o out/demo
 ```
 
 Open **`out/demo/edit.mp4`**. The demo creates four synthetic clips, matching mattes, a reusable brief and a verified six-shot edit. Expect a silent 9.4-second video at 360 × 640, 30 fps. No media download is needed. If NumPy and Pillow are already installed, you can run from source without the install step. Always pick a fresh output directory.
+
+## Optional AI planning
+
+Turn the demo into a brisk five-second cut. First inspect exactly what would be sent. This preview needs no key or network.
+
+```sh
+python -m arescut api out/demo/brief.json --model preview --pace brisk --seconds 5 --dry-run
+```
+
+After [setting your model and endpoint](docs/api.md), run the following commands. Only the first makes a request, which your provider may bill. It sends anonymous timing data and editing instructions. Media, paths, titles and subtitle text stay local.
+
+```sh
+python -m arescut api out/demo/brief.json --pace brisk --seconds 5 -o out/decision.json
+python -m arescut render out/demo/brief.json --decision out/decision.json -o out/remix --width 360
+```
+
+Use OpenAI, a compatible HTTPS service or a local server. The [Python API](docs/api.md#python) can pass the validated decision directly to the renderer. **Rendering never calls a model.**
 
 ## Pick a workflow
 

@@ -1,5 +1,12 @@
 # Changelog / 版本记录
 
+## 0.3.0
+
+- Preview or request a shot list with `arescut api` or [Python](docs/api.md#python). Supports OpenAI-compatible Chat Completions, pace and exact duration, local validation and provider-reported token counts.
+- The local agent, reference editing and rendering paths remain offline. No new package dependencies.
+
+新增[可选 AI 分镜接口](docs/api.md#中文)。支持离线预览、选择节奏、指定时长、校验分镜和查看服务商返回的用量。保留原有离线剪辑方式，无新增依赖。
+
 ## 0.2.0
 
 - Local two-template editor, custom shot plans, speed curves, masks, captions, optional narration and batch export.

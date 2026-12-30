@@ -1,13 +1,13 @@
 # Ares Cut
 
-**简体中文 · [English](README.md)**　|　[快速上手](#快速上手) · [参考片剪辑](#参考片剪辑) · [Agent 技能](skills/arescut/SKILL.md) · [示例](examples)
+**简体中文 · [English](README.md)**　|　[快速上手](#快速上手) · [AI 接口](docs/api.md#中文) · [参考片剪辑](#参考片剪辑) · [Agent 技能](skills/arescut/SKILL.md) · [示例](examples)
 
 **让 Agent 编排镜头，让 Python 在本机完成剪辑。** Ares Cut 适合商品展示、短视频混剪和口播去停顿。放入一条参考视频，换成自己的素材，就能沿用它的节奏。也可以用同一份任务文件剪出多个版本，导出后自动检查 MP4。
 
 | 核心能力 | 实际用法 |
 |---|---|
 | **本地渲染，模型调用为零** | Python 控制剪辑时间线、画面合成与导出，FFmpeg 负责媒体编解码。固定方案可离线反复出片，渲染不消耗模型 token。 |
-| **自带 AI，自管认证** | 能读写 JSON 的 Agent 都可以参与编排。登录和认证留在你自己的 AI 客户端，不用把账号、密钥或会话交给 Ares Cut。 |
+| **自带 Agent，也能直连 API** | 使用能读写 JSON 的 Agent，登录留在自己的客户端。也可[接入兼容 Chat Completions 的接口](docs/api.md#中文)，请求一次分镜，校验后反复在本机出片。 |
 | **减少 Agent 上下文** | 四段素材的示例中，完整计划与精简摘要分别为 366 和 142 个 BPE 单位，这部分输入减少 **61.2%**。[查看实测方法](docs/agent.md)。 |
 | **把剪法变成可复用模板** | 使用获准参考的 MP4 估算节奏，或通过上次导出的剪辑报告逐帧复用剪点。换一批素材就能重新剪。 |
 
@@ -23,6 +23,23 @@ python -m arescut demo -o out/demo
 ```
 
 打开 **`out/demo/edit.mp4`**。程序会生成四段原创合成素材、对应蒙版和一份可复用任务文件，再剪成六个镜头并完整解码检查。成片为 360×640、30 帧/秒、9.4 秒的静音短片。已有 NumPy 和 Pillow 时可以跳过安装，直接在源码目录运行。每次使用新输出目录。
+
+## 可选的 AI 分镜
+
+把上面的样片重剪成节奏明快的 5 秒版。先预览将要发送的请求内容，这一步无需密钥，也不联网。
+
+```sh
+python -m arescut api out/demo/brief.json --model preview --pace brisk --seconds 5 --dry-run
+```
+
+[配置模型和接口](docs/api.md#中文)后运行下面两条命令。只有第一条请求模型，服务商可能收费。发送内容限于匿名时间数据、剪辑要求和模型参数，原片、文件名、路径、标题及字幕正文都留在本机。
+
+```sh
+python -m arescut api out/demo/brief.json --pace brisk --seconds 5 -o out/decision.json
+python -m arescut render out/demo/brief.json --decision out/decision.json -o out/remix --width 360
+```
+
+支持 OpenAI、兼容的 HTTPS 服务和本机模型服务。也可从 [Python 直接调用](docs/api.md#python)，把校验好的分镜交给渲染器。**渲染阶段始终不调用模型。**
 
 ## 选择工作流
 

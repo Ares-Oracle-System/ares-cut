@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "arescut"
-version = "0.2.0"
-description = "Ares Cut — local, deterministic video editing with a bounded JSON interface"
+version = "0.3.0"
+description = "Ares Cut — local video editing with JSON timelines and optional AI shot planning"
 readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE", "THIRD_PARTY.md"]
