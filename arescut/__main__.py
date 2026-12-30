@@ -1,4 +1,4 @@
-"""CLI for local editors and their agents. No network clients or API keys."""
+"""Local editor CLI. Only an explicit live api command may contact a model."""
 import argparse
 import json
 from pathlib import Path
@@ -11,8 +11,34 @@ from .plan import ReviewRequired
 ERRORS = (ValueError, TypeError, OSError, subprocess.SubprocessError)
 
 
+def api_command(opt):
+    from .api import PlanningError, suggest
+    result = {}
+    try:
+        dest = opt.out
+        if dest is not None and (dest.suffix.lower() != ".json" or dest.exists()
+                                 or dest.is_symlink() or not dest.parent.is_dir()):
+            raise PlanningError("Choose a fresh .json file in an existing directory. No request sent.")
+        result = suggest(opt.brief, model=opt.model, pace=opt.pace, seconds=opt.seconds,
+                         timeout=opt.timeout, dry_run=opt.dry_run)
+        if dest is not None:
+            decision = result.pop("decision")
+            result["shots"] = len(decision["shots"])
+            with dest.open("x", encoding="utf-8", newline="\n") as stream:
+                json.dump(decision, stream, indent=2)
+                stream.write("\n")
+        print(json.dumps({"ok": True, **result}, separators=(",", ":")))
+        return 0
+    except PlanningError as exc:
+        error, usage = str(exc), exc.usage
+    except OSError:
+        error, usage = "Cannot save the decision. Check the destination.", result.get("usage")
+    print(json.dumps({"ok": False, "error": error, "usage": usage}), file=sys.stderr)
+    return 1
+
+
 def command():
-    parser = argparse.ArgumentParser(prog="arescut", description="Ares Cut | offline 9:16 edits")
+    parser = argparse.ArgumentParser(prog="arescut", description="Ares Cut | local 9:16 edits")
     commands = parser.add_subparsers(dest="action", required=True)
     actions = {
         "demo": "generate an original synthetic scene and a finished MP4",
@@ -31,7 +57,19 @@ def command():
             cmd.add_argument("-o", "--out", required=True, type=Path)
             cmd.add_argument("--width", type=int, choices=(360, 540, 720, 1080),
                              default=360 if name == "demo" else 720)
+    api = commands.add_parser("api", help="preview or request a shot list via Chat Completions",
+                              description="Optional AI planning. A live request may incur charges.")
+    api.add_argument("brief", type=Path)
+    api.add_argument("--model", help="model ID (or set ARESCUT_MODEL)")
+    api.add_argument("--pace", choices=("balanced", "brisk", "calm"), default="balanced")
+    api.add_argument("--seconds", type=int, help="exact output length, 1..120 whole seconds")
+    api.add_argument("--timeout", type=int, default=60, help="socket timeout, 1..300 seconds")
+    mode = api.add_mutually_exclusive_group(required=True)
+    mode.add_argument("--dry-run", action="store_true", help="inspect the JSON payload offline")
+    mode.add_argument("-o", "--out", type=Path, help="make one request and save a new decision.json")
     opt = parser.parse_args()
+    if opt.action == "api":
+        return api_command(opt)
     if opt.action == "summary":
         print(json.dumps(compile_job(opt.brief).compact(), separators=(",", ":")))
         return 0

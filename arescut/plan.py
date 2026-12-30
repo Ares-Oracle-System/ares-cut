@@ -192,7 +192,7 @@ def compile_job(path, *, decision=None):
     path = Path(path).resolve(strict=True)
     check(data, "template title tag slogan clips shots captions voice needs cut_at")
     if decision is not None:
-        edits = read_object(decision)
+        edits = decision if isinstance(decision, dict) else read_object(decision)
         check(edits, "shots")
         if "shots" not in edits or "shots" in data or "cut_at" in data:
             raise ValueError("Decision needs shots and a brief without locked shots or cut_at")

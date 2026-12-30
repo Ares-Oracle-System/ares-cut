@@ -57,8 +57,17 @@ def ff():
             "-hide_banner", "-n", "-filter_threads", "2", "-threads", "2"]
 
 
+def _media_env():
+    """Keep the optional planner's credentials out of child media tools."""
+    env = os.environ.copy()
+    for key in ("OPENAI_API_KEY", "ARESCUT_API_KEY"):
+        env.pop(key, None)
+    return env
+
+
 def run(command, timeout=90):
-    proc = subprocess.run(command, capture_output=True, timeout=timeout, creationflags=HIDE)
+    proc = subprocess.run(command, capture_output=True, timeout=timeout, creationflags=HIDE,
+                          env=_media_env())
     if proc.returncode:
         raise ValueError(proc.stderr.decode("utf-8", "replace")[-500:] or "Media operation failed")
     return proc.stdout
@@ -130,7 +139,7 @@ def pipe(cmd, *, write=False, max_seconds=180):
     # Use the parent's stderr rather than leaving an unread PIPE that could deadlock.
     proc = subprocess.Popen(cmd, stdin=subprocess.PIPE if write else subprocess.DEVNULL,
                             stdout=subprocess.DEVNULL if write else subprocess.PIPE,
-                            creationflags=HIDE)
+                            creationflags=HIDE, env=_media_env())
     stream = proc.stdin if write else proc.stdout
     expired = threading.Event()
 
